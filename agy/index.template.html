@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{EMPRESA_DESCRIPCION}}">
+    <title>{{EMPRESA_NOMBRE}} | Obras Viales y Civiles</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ========================================== -->
+    <!-- HEADER / NAVBAR                            -->
+    <!-- ========================================== -->
+    <header class="main-header" id="header">
+        <div class="container navbar-container">
+            <!-- LOGO: Reemplazar el SVG o texto por el logo de la empresa -->
+            <a href="#inicio" class="logo">
+                <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                </svg>
+                <span class="logo-text">
+                    <!-- CLIENTE: Nombre de la Empresa en Navbar -->
+                    {{EMPRESA_NOMBRE}}
+                </span>
+            </a>
+
+            <!-- Menú Desktop -->
+            <nav class="nav-menu" id="navMenu">
+                <ul>
+                    <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+                    <li><a href="#nosotros" class="nav-link">Nosotros</a></li>
+                    <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+                    <li><a href="#maquinaria" class="nav-link">Equipamiento</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <!-- Botón menú Hamburguesa (Mobile) -->
+            <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menú de navegación">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- HERO SECTION                               -->
+    <!-- ========================================== -->
+    <section class="hero-section" id="inicio">
+        <!-- CLIENTE: Reemplazar URL por la foto del Hero principal de la empresa -->
+        <div class="hero-bg" style="background-image: linear-gradient(to bottom, rgba(18, 21, 28, 0.85), rgba(18, 21, 28, 0.95)), url('{{HERO_BG_IMAGE}}');"></div>
+        <div class="container hero-content">
+            <span class="hero-badge reveal">INFRAESTRUCTURA QUE TRASCIENDE</span>
+            <!-- CLIENTE: Título principal de impacto -->
+            <h1 class="hero-title reveal">Construimos los caminos del desarrollo</h1>
+            <!-- CLIENTE: Bajada o lema institucional -->
+            <p class="hero-subtitle reveal">
+                Especialistas en obras viales de alta complejidad, playones logísticos e infraestructura civil y comercial para el sector público y privado en toda la Argentina.
+            </p>
+            <div class="hero-actions reveal">
+                <a href="#contacto" class="btn btn-primary">Iniciá tu proyecto</a>
+                <a href="#servicios" class="btn btn-secondary">Nuestras áreas</a>
+            </div>
+        </div>
+        <div class="hero-divider"></div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SOBRE LA EMPRESA (NOSOTROS)                -->
+    <!-- ========================================== -->
+    <section class="about-section section-padding" id="nosotros">
+        <div class="container">
+            <div class="section-grid">
+                <div class="about-text-col reveal">
+                    <span class="section-badge">Trayectoria & Solidez</span>
+                    <h2 class="section-title">Quiénes somos</h2>
+                    <!-- CLIENTE: Texto institucional de presentación -->
+                    <p class="about-lead">
+                        Somos una empresa constructora argentina comprometida con la ejecución de proyectos de infraestructura vial, logística y civil que impulsan el crecimiento productivo del país.
+                    </p>
+                    <p>
+                        {{EMPRESA_RESEÑA_1}}
+                    </p>
+                    <p>
+                        {{EMPRESA_RESEÑA_2}}
+                    </p>
+                </div>
+                <div class="about-stats-col reveal">
+                    <div class="stats-card">
+                        <!-- CLIENTE: Estadísticas clave de la empresa -->
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="{{EMPRESA_ANOS}}">+{{EMPRESA_ANOS}}</span>
+                            <span class="stat-label">Años de Trayectoria</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="{{EMPRESA_OBRAS}}">+{{EMPRESA_OBRAS}}</span>
+                            <span class="stat-label">Obras Finalizadas</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="{{EMPRESA_PROVINCIAS}}">+{{EMPRESA_PROVINCIAS}}</span>
+                            <span class="stat-label">Provincias de Cobertura</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" data-target="{{EMPRESA_EQUIPOS}}">+{{EMPRESA_EQUIPOS}}</span>
+                            <span class="stat-label">Equipos Propios</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SERVICIOS                                  -->
+    <!-- ========================================== -->
+    <section class="services-section section-padding" id="servicios">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">Lo Que Hacemos</span>
+                <h2 class="section-title">Nuestras áreas de especialización</h2>
+                <p class="section-subtitle">Brindamos respuestas integrales a los requerimientos de infraestructura vial, comercial y particular.</p>
+            </div>
+
+            <div class="services-grid">
+                <!-- SERVICIO 1: Obras Viales -->
+                <div class="service-card reveal">
+                    <div class="service-img-wrapper">
+                        <!-- CLIENTE: Reemplazar con foto de obra vial propia -->
+                        <img src="{{SERVICIO_1_IMG}}" alt="Obras Viales" class="service-img" loading="lazy">
+                        <div class="service-icon-box">
+                            <!-- Icono Vial (Pala/Camino) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                                <line x1="9" y1="3" x2="9" y2="21"></line>
+                                <line x1="15" y1="3" x2="15" y2="21"></line>
+                                <line x1="3" y1="9" x2="21" y2="9"></line>
+                                <line x1="3" y1="15" x2="21" y2="15"></line>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <h3 class="service-title">Obras Viales y Forestales</h3>
+                        <p class="service-desc">
+                            Construcción, pavimentación y repavimentación de rutas nacionales, provinciales y municipales. Ejecución de caminos de acceso para la industria forestal en zonas de extracción, mantenimiento de rutas internas dentro de macizos forestales y movimientos de suelo de gran envergadura.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SERVICIO 2: Playones de Estacionamiento -->
+                <div class="service-card reveal">
+                    <div class="service-img-wrapper">
+                        <!-- CLIENTE: Reemplazar con foto de playones/logística propia -->
+                        <img src="{{SERVICIO_2_IMG}}" alt="Playones de Estacionamiento" class="service-img" loading="lazy">
+                        <div class="service-icon-box">
+                            <!-- Icono Logística (Camión) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="1" y="3" width="15" height="13"></rect>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <h3 class="service-title">Playones de Logística y Camiones</h3>
+                        <p class="service-desc">
+                            Ingeniería y construcción de playones industriales de alta resistencia para logística, centros de distribución y estacionamiento de camiones pesados. Preparación del terreno, sub-bases estabilizadas, hormigón H30, asfalto y sistemas de drenaje pluvial para alto tránsito.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- SERVICIO 3: Construcciones Particulares -->
+                <div class="service-card reveal">
+                    <div class="service-img-wrapper">
+                        <!-- CLIENTE: Reemplazar con foto de construcción civil propia -->
+                        <img src="{{SERVICIO_3_IMG}}" alt="Construcciones Particulares" class="service-img" loading="lazy">
+                        <div class="service-icon-box">
+                            <!-- Icono Construcción/Arquitectura (Edificio) -->
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                                <line x1="9" y1="22" x2="9" y2="16"></line>
+                                <line x1="15" y1="22" x2="15" y2="16"></line>
+                                <line x1="9" y1="16" x2="15" y2="16"></line>
+                                <path d="M8 6h3v3H8V6zm5 0h3v3h-3V6zm-5 5h3v3H8v-3zm5 0h3v3h-3v-3z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="service-body">
+                        <h3 class="service-title">Construcciones Civiles y Particulares</h3>
+                        <p class="service-desc">
+                            Desarrollo y ejecución de obras civiles privadas, locales comerciales, naves industriales, oficinas y proyectos de arquitectura residencial compleja. Acompañamos al cliente desde la planificación estructural hasta la entrega llave en mano, garantizando altos estándares constructivos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- PROYECTOS DESTACADOS                       -->
+    <!-- ========================================== -->
+    <section class="projects-section section-padding" id="proyectos">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">Portafolio</span>
+                <h2 class="section-title">Proyectos Destacados</h2>
+                <p class="section-subtitle">Una muestra de las principales obras ejecutadas y en desarrollo a lo largo del territorio argentino.</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- PROYECTO 1 -->
+                <div class="project-card reveal">
+                    <div class="project-img-container">
+                        <!-- CLIENTE: Reemplazar con foto de la obra real -->
+                        <img src="{{PROYECTO_1_IMG}}" alt="{{PROYECTO_1_ALT}}" class="project-img" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-tag">Vial</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-location">{{PROYECTO_1_UBICACION}}</span>
+                        <h3 class="project-name">{{PROYECTO_1_TITULO}}</h3>
+                        <p class="project-desc">
+                            {{PROYECTO_1_DESC}}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PROYECTO 2 -->
+                <div class="project-card reveal">
+                    <div class="project-img-container">
+                        <!-- CLIENTE: Reemplazar con foto de la obra real -->
+                        <img src="{{PROYECTO_2_IMG}}" alt="{{PROYECTO_2_ALT}}" class="project-img" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-tag">Logística</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-location">{{PROYECTO_2_UBICACION}}</span>
+                        <h3 class="project-name">{{PROYECTO_2_TITULO}}</h3>
+                        <p class="project-desc">
+                            {{PROYECTO_2_DESC}}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PROYECTO 3 -->
+                <div class="project-card reveal">
+                    <div class="project-img-container">
+                        <!-- CLIENTE: Reemplazar con foto de la obra real -->
+                        <img src="{{PROYECTO_3_IMG}}" alt="{{PROYECTO_3_ALT}}" class="project-img" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-tag">Forestal</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-location">{{PROYECTO_3_UBICACION}}</span>
+                        <h3 class="project-name">{{PROYECTO_3_TITULO}}</h3>
+                        <p class="project-desc">
+                            {{PROYECTO_3_DESC}}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PROYECTO 4 -->
+                <div class="project-card reveal">
+                    <div class="project-img-container">
+                        <!-- CLIENTE: Reemplazar con foto de la obra real -->
+                        <img src="{{PROYECTO_4_IMG}}" alt="{{PROYECTO_4_ALT}}" class="project-img" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-tag">Civil</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-location">{{PROYECTO_4_UBICACION}}</span>
+                        <h3 class="project-name">{{PROYECTO_4_TITULO}}</h3>
+                        <p class="project-desc">
+                            {{PROYECTO_4_DESC}}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PROYECTO 5 -->
+                <div class="project-card reveal">
+                    <div class="project-img-container">
+                        <!-- CLIENTE: Reemplazar con foto de la obra real -->
+                        <img src="{{PROYECTO_5_IMG}}" alt="{{PROYECTO_5_ALT}}" class="project-img" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-tag">Civil</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-location">{{PROYECTO_5_UBICACION}}</span>
+                        <h3 class="project-name">{{PROYECTO_5_TITULO}}</h3>
+                        <p class="project-desc">
+                            {{PROYECTO_5_DESC}}
+                        </p>
+                    </div>
+                </div>
+
+                <!-- PROYECTO 6 -->
+                <div class="project-card reveal">
+                    <div class="project-img-container">
+                        <!-- CLIENTE: Reemplazar con foto de la obra real -->
+                        <img src="{{PROYECTO_6_IMG}}" alt="{{PROYECTO_6_ALT}}" class="project-img" loading="lazy">
+                        <div class="project-overlay">
+                            <span class="project-tag">Vial / Movimiento de Suelo</span>
+                        </div>
+                    </div>
+                    <div class="project-info">
+                        <span class="project-location">{{PROYECTO_6_UBICACION}}</span>
+                        <h3 class="project-name">{{PROYECTO_6_TITULO}}</h3>
+                        <p class="project-desc">
+                            {{PROYECTO_6_DESC}}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- MAQUINARIA Y EQUIPAMIENTO                  -->
+    <!-- ========================================== -->
+    <section class="machinery-section section-padding" id="maquinaria">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">Nuestra Flota</span>
+                <h2 class="section-title">Equipamiento y Maquinaria Pesada</h2>
+                <p class="section-subtitle">Contamos con una flota propia moderna que garantiza capacidad operativa inmediata y autonomía en obra.</p>
+            </div>
+
+            <div class="machinery-grid">
+                <!-- MAQUINARIA 1 -->
+                <div class="machinery-card reveal">
+                    <!-- CLIENTE: Reemplazar con foto de la máquina real -->
+                    <img src="{{EQUIPO_1_IMG}}" alt="Motoniveladoras" class="machinery-img" loading="lazy">
+                    <div class="machinery-body">
+                        <h3 class="machinery-title">{{EQUIPO_1_NOMBRE}}</h3>
+                        <p class="machinery-desc">{{EQUIPO_1_DESC}}</p>
+                    </div>
+                </div>
+
+                <!-- MAQUINARIA 2 -->
+                <div class="machinery-card reveal">
+                    <!-- CLIENTE: Reemplazar con foto de la máquina real -->
+                    <img src="{{EQUIPO_2_IMG}}" alt="Excavadoras" class="machinery-img" loading="lazy">
+                    <div class="machinery-body">
+                        <h3 class="machinery-title">{{EQUIPO_2_NOMBRE}}</h3>
+                        <p class="machinery-desc">{{EQUIPO_2_DESC}}</p>
+                    </div>
+                </div>
+
+                <!-- MAQUINARIA 3 -->
+                <div class="machinery-card reveal">
+                    <!-- CLIENTE: Reemplazar con foto de la máquina real -->
+                    <img src="{{EQUIPO_3_IMG}}" alt="Compactadoras" class="machinery-img" loading="lazy">
+                    <div class="machinery-body">
+                        <h3 class="machinery-title">{{EQUIPO_3_NOMBRE}}</h3>
+                        <p class="machinery-desc">{{EQUIPO_3_DESC}}</p>
+                    </div>
+                </div>
+
+                <!-- MAQUINARIA 4 -->
+                <div class="machinery-card reveal">
+                    <!-- CLIENTE: Reemplazar con foto de la máquina real -->
+                    <img src="{{EQUIPO_4_IMG}}" alt="Camiones Volcadores" class="machinery-img" loading="lazy">
+                    <div class="machinery-body">
+                        <h3 class="machinery-title">{{EQUIPO_4_NOMBRE}}</h3>
+                        <p class="machinery-desc">{{EQUIPO_4_DESC}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- CONTACTO                                   -->
+    <!-- ========================================== -->
+    <section class="contact-section section-padding" id="contacto">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-badge">Comunicate con Nosotros</span>
+                <h2 class="section-title">Contacto</h2>
+                <p class="section-subtitle">Ponete en contacto con nuestro equipo para solicitar cotizaciones, licitaciones o más información sobre nuestros servicios.</p>
+            </div>
+
+            <div class="contact-grid">
+                <!-- Formulario de Contacto -->
+                <div class="contact-form-col reveal">
+                    <form id="contactForm" class="contact-form" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Nombre y Apellido *</label>
+                                <input type="text" id="name" name="name" required placeholder="Ej: Juan Pérez">
+                                <span class="error-message" id="nameError">Por favor, ingresá tu nombre.</span>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Correo Electrónico *</label>
+                                <input type="email" id="email" name="email" required placeholder="Ej: juan.perez@ejemplo.com">
+                                <span class="error-message" id="emailError">Ingresá un correo electrónico válido.</span>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Asunto</label>
+                            <input type="text" id="subject" name="subject" placeholder="Ej: Presupuesto para Playón de Logística">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Mensaje *</label>
+                            <textarea id="message" name="message" rows="5" required placeholder="Escribí tu consulta aquí..."></textarea>
+                            <span class="error-message" id="messageError">El mensaje no puede estar vacío.</span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-block">Enviar Mensaje</button>
+                        <div class="form-feedback success" id="formSuccess">¡Mensaje enviado con éxito! Nos contactaremos a la brevedad.</div>
+                        <div class="form-feedback error" id="formError">Ocurrió un error al enviar el formulario. Por favor, intentá nuevamente.</div>
+                    </form>
+                </div>
+
+                <!-- Info de Contacto & Mapa -->
+                <div class="contact-info-col reveal">
+                    <div class="info-list">
+                        <!-- Teléfono -->
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <div class="info-text">
+                                <h4>Teléfono / WhatsApp</h4>
+                                <!-- CLIENTE: Reemplazar por teléfono real -->
+                                <p><a href="tel:{{EMPRESA_TELEFONO_LINK}}">{{EMPRESA_TELEFONO}}</a></p>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                                    <polyline points="22,6 12,13 2,6"></polyline>
+                                </svg>
+                            </div>
+                            <div class="info-text">
+                                <h4>Correo Electrónico</h4>
+                                <!-- CLIENTE: Reemplazar por email real -->
+                                <p><a href="mailto:{{EMPRESA_EMAIL}}">{{EMPRESA_EMAIL}}</a></p>
+                            </div>
+                        </div>
+
+                        <!-- Dirección -->
+                        <div class="info-item">
+                            <div class="info-icon">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </div>
+                            <div class="info-text">
+                                <h4>Oficinas Administrativas</h4>
+                                <!-- CLIENTE: Reemplazar por dirección real -->
+                                <p>{{EMPRESA_DIRECCION}}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mapa Embebido (Google Maps Placeholder) -->
+                    <div class="map-container">
+                        <!-- CLIENTE: Reemplazar el src del iframe con la URL de compartir mapa de su propia ubicación en Google Maps -->
+                        <iframe 
+                            src="{{EMPRESA_MAPA_URL}}" 
+                            width="100%" 
+                            height="280" 
+                            style="border:0;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- FOOTER                                     -->
+    <!-- ========================================== -->
+    <footer class="main-footer">
+        <div class="container footer-grid">
+            <!-- Columna 1: Info e Identidad -->
+            <div class="footer-col brand-col">
+                <a href="#inicio" class="logo footer-logo">
+                    <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <path d="M16 10a4 4 0 0 1-8 0"></path>
+                    </svg>
+                    <span class="logo-text">{{EMPRESA_NOMBRE}}</span>
+                </a>
+                <p class="footer-desc">
+                    {{EMPRESA_SLOGAN_FOOTER}}
+                </p>
+                <div class="social-links">
+                    <!-- CLIENTE: Enlaces a redes sociales de la empresa -->
+                    <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                            <rect x="2" y="9" width="4" height="12"></rect>
+                            <circle cx="4" cy="4" r="2"></circle>
+                        </svg>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Columna 2: Links Rápidos -->
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul class="footer-links">
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#nosotros">Nosotros</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#proyectos">Proyectos</a></li>
+                    <li><a href="#maquinaria">Nuestra Flota</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 3: Información de Contacto Directo -->
+            <div class="footer-col">
+                <h4>Datos Útiles</h4>
+                <ul class="footer-info-details">
+                    <li>
+                        <strong>Dir:</strong> {{EMPRESA_DIRECCION_CORTA}}
+                    </li>
+                    <li>
+                        <strong>Tel:</strong> <a href="tel:{{EMPRESA_TELEFONO_LINK}}">{{EMPRESA_TELEFONO}}</a>
+                    </li>
+                    <li>
+                        <strong>Email:</strong> <a href="mailto:{{EMPRESA_EMAIL}}">{{EMPRESA_EMAIL}}</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p>&copy; 2026 {{EMPRESA_NOMBRE}}. Todos los derechos reservados.</p>
+                <p>Diseño e Infraestructura Vial - Argentina</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

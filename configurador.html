@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurador Web Interactivo | Obras y Construcción</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0f131a;
+            --bg-panel: #161c24;
+            --bg-input: #212b36;
+            --text-main: #f4f6f8;
+            --text-muted: #919eab;
+            --accent: #f5a623;
+            --accent-hover: #d4891a;
+            --success: #22c55e;
+            --success-bg: rgba(34, 197, 94, 0.1);
+            --danger: #ff5630;
+            --border: #333f48;
+            --r-md: 10px;
+            --r-lg: 16px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Outfit', sans-serif;
+            font-weight: 700;
+        }
+
+        .app-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background-color: var(--bg-panel);
+            border-radius: var(--r-lg);
+            border: 1px solid var(--border);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            min-height: 800px;
+        }
+
+        /* Sidebar navigation */
+        aside {
+            background-color: rgba(15, 19, 26, 0.5);
+            border-right: 1px solid var(--border);
+            padding: 2rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .brand-logo {
+            background: linear-gradient(135deg, var(--accent), #ff7b00);
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #000;
+        }
+
+        .brand-title {
+            font-size: 1.15rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(to right, #ffffff, #b0c0d0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-item button {
+            width: 100%;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            padding: 0.85rem 1rem;
+            border-radius: var(--r-md);
+            text-align: left;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .nav-item button:hover {
+            background-color: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+        }
+
+        .nav-item.active button {
+            background-color: rgba(245, 166, 35, 0.15);
+            color: var(--accent);
+            border-left: 3px solid var(--accent);
+            border-radius: 0 var(--r-md) var(--r-md) 0;
+            padding-left: calc(1rem - 3px);
+        }
+
+        .nav-icon {
+            font-size: 1.2rem;
+        }
+
+        /* Main Content */
+        main {
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+            max-height: 85vh;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .section-header {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .section-header h2 {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* Form styling */
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .form-grid.full-width {
+            grid-template-columns: 1fr;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.span-2 {
+            grid-column: span 2;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        input[type="email"],
+        input[type="url"],
+        textarea {
+            width: 100%;
+            background-color: var(--bg-input);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 0.85rem 1rem;
+            color: #fff;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        input:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(245, 166, 35, 0.25);
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        .field-info {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Project Cards inside forms */
+        .project-block {
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-block-header {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            border-bottom: 1px dashed var(--border);
+            padding-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        /* Footer / Actions Bar */
+        .actions-panel {
+            margin-top: auto;
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .btn {
+            padding: 0.9rem 1.8rem;
+            font-size: 0.95rem;
+            font-weight: 700;
+            border-radius: var(--r-md);
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), #ff7b00);
+            color: #000;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(245, 166, 35, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-input);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--border);
+        }
+
+        .btn-danger {
+            background-color: rgba(255, 86, 48, 0.1);
+            color: var(--danger);
+            border: 1px solid rgba(255, 86, 48, 0.2);
+        }
+
+        .btn-danger:hover {
+            background-color: var(--danger);
+            color: #fff;
+        }
+
+        /* Instructions & Console block */
+        .console-panel {
+            background-color: #0b0d12;
+            border: 1px solid var(--border);
+            border-radius: var(--r-md);
+            padding: 1.25rem;
+            margin-top: 2rem;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        .console-header {
+            color: var(--accent);
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .console-code {
+            color: #a6e22e;
+            font-size: 0.9rem;
+            word-break: break-all;
+            user-select: all;
+        }
+
+        .feedback-message {
+            background-color: var(--success-bg);
+            color: var(--success);
+            border: 1px solid rgba(34, 197, 94, 0.2);
+            padding: 1rem;
+            border-radius: var(--r-md);
+            margin-bottom: 1.5rem;
+            display: none;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive styling */
+        @media (max-width: 900px) {
+            .app-container {
+                grid-template-columns: 1fr;
+            }
+            aside {
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-group.span-2 {
+                grid-column: span 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside>
+            <div>
+                <div class="brand">
+                    <div class="brand-logo">▲</div>
+                    <div class="brand-title">
+                        <h1 style="font-size: 1.05rem;">Web Constructor</h1>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">Configurador de Plantillas</p>
+                    </div>
+                </div>
+                <ul class="nav-list">
+                    <li class="nav-item active" data-tab="tab-general">
+                        <button><span class="nav-icon">🏢</span> Identidad y SEO</button>
+                    </li>
+                    <li class="nav-item" data-tab="tab-contacto">
+                        <button><span class="nav-icon">📞</span> Datos de Contacto</button>
+                    </li>
+                    <li class="nav-item" data-tab="tab-historia">
+                        <button><span class="nav-icon">📜</span> Historia y Reseña</button>
+                    </li>
+                    <li class="nav-item" data-tab="tab-metricas">
+                        <button><span class="nav-icon">📊</span> Métricas y Stats</button>
+                    </li>
+                    <li class="nav-item" data-tab="tab-servicios">
+                        <button><span class="nav-icon">🛠️</span> Imágenes y Servicios</button>
+                    </li>
+                    <li class="nav-item" data-tab="tab-proyectos">
+                        <button><span class="nav-icon">🏗️</span> Portafolio Proyectos</button>
+                    </li>
+                    <li class="nav-item" data-tab="tab-equipos">
+                        <button><span class="nav-icon">🚜</span> Flota de Equipos</button>
+                    </li>
+                </ul>
+            </div>
+            
+            <div style="margin-top: 2rem;">
+                <p style="font-size: 0.75rem; color: var(--text-muted); text-align: center;">v1.0 • Antigravity AI Engine</p>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main>
+            <div class="feedback-message" id="feedbackMsg">
+                <span>✓</span> <span id="feedbackText">Configuración exportada correctamente.</span>
+            </div>
+
+            <form id="configForm">
+                <!-- TAB 1: IDENTIDAD Y SEO -->
+                <div class="tab-content active" id="tab-general">
+                    <div class="section-header">
+                        <h2>Identidad de la Empresa y SEO</h2>
+                        <p>Configure los nombres principales y enlaces que le darán identidad a los sitios web.</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group span-2">
+                            <label for="EMPRESA_NOMBRE">Nombre Comercial de la Empresa</label>
+                            <input type="text" id="EMPRESA_NOMBRE" name="EMPRESA_NOMBRE" required placeholder="Ej: CONSTRUCTORA PATAGONIA S.A.">
+                            <span class="field-info">Nombre principal que se mostrará en los logos, navbar y footer.</span>
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="EMPRESA_DESCRIPCION">Descripción SEO (Meta-tag)</label>
+                            <textarea id="EMPRESA_DESCRIPCION" name="EMPRESA_DESCRIPCION" rows="3" required placeholder="Escriba una descripción comercial de 150-160 caracteres..."></textarea>
+                            <span class="field-info">Descripción que leerá Google en las búsquedas. Muy importante para SEO.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="EMPRESA_ANOS">Años de Trayectoria (Antigüedad)</label>
+                            <input type="number" id="EMPRESA_ANOS" name="EMPRESA_ANOS" min="1" max="200" required placeholder="Ej: 15">
+                            <span class="field-info">Número utilizado en claims publicitarios y estadísticas.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="EMPRESA_SLOGAN_FOOTER">Frase de Cierre / Eslogan Footer</label>
+                            <input type="text" id="EMPRESA_SLOGAN_FOOTER" name="EMPRESA_SLOGAN_FOOTER" required placeholder="Ej: Solidez y compromiso en el desarrollo vial de la región.">
+                            <span class="field-info">Aparece en la parte inferior de la página junto al logo.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="EMPRESA_LINK_LINKEDIN">Perfil de LinkedIn (URL)</label>
+                            <input type="url" id="EMPRESA_LINK_LINKEDIN" name="EMPRESA_LINK_LINKEDIN" placeholder="https://linkedin.com/company/...">
+                        </div>
+                        <div class="form-group">
+                            <label for="EMPRESA_LINK_INSTAGRAM">Perfil de Instagram (URL)</label>
+                            <input type="url" id="EMPRESA_LINK_INSTAGRAM" name="EMPRESA_LINK_INSTAGRAM" placeholder="https://instagram.com/...">
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="EMPRESA_LINK_FACEBOOK">Perfil de Facebook (URL)</label>
+                            <input type="url" id="EMPRESA_LINK_FACEBOOK" name="EMPRESA_LINK_FACEBOOK" placeholder="https://facebook.com/...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: DATOS DE CONTACTO -->
+                <div class="tab-content" id="tab-contacto">
+                    <div class="section-header">
+                        <h2>Datos de Contacto y Ubicación</h2>
+                        <p>Complete los datos de contacto y la ubicación del mapa interactivo.</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="EMPRESA_TELEFONO">Teléfono / WhatsApp (Texto)</label>
+                            <input type="text" id="EMPRESA_TELEFONO" name="EMPRESA_TELEFONO" required placeholder="Ej: +54 9 11 1234-5678">
+                            <span class="field-info">Formato legible para el público.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="EMPRESA_EMAIL">Correo Electrónico de Contacto</label>
+                            <input type="email" id="EMPRESA_EMAIL" name="EMPRESA_EMAIL" required placeholder="Ej: contacto@empresa.com.ar">
+                            <span class="field-info">Casilla donde recibirás las consultas del formulario.</span>
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="EMPRESA_DIRECCION">Dirección Física Completa</label>
+                            <input type="text" id="EMPRESA_DIRECCION" name="EMPRESA_DIRECCION" required placeholder="Ej: Av. Corrientes 1234, Piso 5 - CABA, Argentina">
+                            <span class="field-info">Se mostrará en la sección Contacto de ambas webs.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="EMPRESA_DIRECCION_CORTA">Dirección Simplificada (Footer)</label>
+                            <input type="text" id="EMPRESA_DIRECCION_CORTA" name="EMPRESA_DIRECCION_CORTA" required placeholder="Ej: Av. Corrientes 1234, CABA">
+                        </div>
+                        <div class="form-group">
+                            <label for="EMPRESA_HORARIO">Horario de Atención comercial</label>
+                            <input type="text" id="EMPRESA_HORARIO" name="EMPRESA_HORARIO" required placeholder="Ej: Lunes a Viernes, 8:00 a 17:00 hs">
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="EMPRESA_MAPA_URL">Google Maps Embed URL (src)</label>
+                            <textarea id="EMPRESA_MAPA_URL" name="EMPRESA_MAPA_URL" rows="3" required placeholder="Pegue la URL del src del mapa embebido (iframe)..."></textarea>
+                            <span class="field-info">Vaya a Google Maps -> Buscar dirección -> Compartir -> Insertar mapa -> Copiar solo el contenido del <strong>src="..."</strong>.</span>
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="EMPRESA_MAPA_TITLE">Google Maps Title (Accesibilidad)</label>
+                            <input type="text" id="EMPRESA_MAPA_TITLE" name="EMPRESA_MAPA_TITLE" required placeholder="Ej: Ubicación de Constructora Patagonia en CABA">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: HISTORIA Y RESEÑA -->
+                <div class="tab-content" id="tab-historia">
+                    <div class="section-header">
+                        <h2>Reseña e Historia Institucional</h2>
+                        <p>Redacte los párrafos institucionales detallando el foco y los valores de su empresa.</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="EMPRESA_FUNDACION_ANO">Año de Fundación</label>
+                            <input type="number" id="EMPRESA_FUNDACION_ANO" name="EMPRESA_FUNDACION_ANO" min="1800" max="2026" required placeholder="Ej: 2011">
+                        </div>
+                        <div class="form-group">
+                            <label for="EMPRESA_FUNDACION_LUGAR">Lugar de Fundación</label>
+                            <input type="text" id="EMPRESA_FUNDACION_LUGAR" name="EMPRESA_FUNDACION_LUGAR" required placeholder="Ej: Posadas, Misiones">
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="EMPRESA_RESEÑA_1">Historia / Quiénes Somos (Párrafo 1)</label>
+                            <textarea id="EMPRESA_RESEÑA_1" name="EMPRESA_RESEÑA_1" rows="4" required></textarea>
+                            <span class="field-info">Primer párrafo de presentación.</span>
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="EMPRESA_RESEÑA_2">Trayectoria / Alcance Técnico (Párrafo 2)</label>
+                            <textarea id="EMPRESA_RESEÑA_2" name="EMPRESA_RESEÑA_2" rows="4" required></textarea>
+                            <span class="field-info">Segundo párrafo. Se enfoca en maquinaria, alcance geográfico o equipo técnico.</span>
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="EMPRESA_RESEÑA_3">Valores / Diferenciadores (Párrafo 3 - Web Clau)</label>
+                            <textarea id="EMPRESA_RESEÑA_3" name="EMPRESA_RESEÑA_3" rows="4" required></textarea>
+                            <span class="field-info">Tercer párrafo. Valores institucionales, compromiso ambiental, cumplimiento de plazos o normas.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 4: MÉTRICAS Y STATS -->
+                <div class="tab-content" id="tab-metricas">
+                    <div class="section-header">
+                        <h2>Estadísticas y Logros</h2>
+                        <p>Valores numéricos de alto impacto para las tarjetas de estadísticas dinámicas.</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="EMPRESA_OBRAS">Obras Finalizadas</label>
+                            <input type="number" id="EMPRESA_OBRAS" name="EMPRESA_OBRAS" min="1" required placeholder="Ej: 120">
+                            <span class="field-info">Cantidad aproximada de proyectos ejecutados con éxito.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="EMPRESA_PROVINCIAS">Provincias de Cobertura</label>
+                            <input type="number" id="EMPRESA_PROVINCIAS" name="EMPRESA_PROVINCIAS" min="1" max="24" required placeholder="Ej: 8">
+                            <span class="field-info">Cobertura geográfica a nivel nacional.</span>
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="EMPRESA_EQUIPOS">Equipos y Maquinaria en Flota Propia</label>
+                            <input type="number" id="EMPRESA_EQUIPOS" name="EMPRESA_EQUIPOS" min="1" required placeholder="Ej: 50">
+                            <span class="field-info">Cantidad de máquinas pesadas, bateas y equipos propios en operación.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 5: IMÁGENES Y SERVICIOS -->
+                <div class="tab-content" id="tab-servicios">
+                    <div class="section-header">
+                        <h2>Fondo Principal e Imágenes de Servicios</h2>
+                        <p>Configure las imágenes de fondo e introducciones a las líneas de negocio.</p>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-group span-2">
+                            <label for="HERO_BG_IMAGE">Imagen de Fondo Principal (Hero Background)</label>
+                            <input type="text" id="HERO_BG_IMAGE" name="HERO_BG_IMAGE" required placeholder="Ej: https://images.unsplash.com/photo-...">
+                            <span class="field-info">Imagen de cabecera principal de impacto. Se aconseja una resolución de 1920x1080px.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="SERVICIO_1_IMG">Imagen Servicio 1: Obras Viales</label>
+                            <input type="text" id="SERVICIO_1_IMG" name="SERVICIO_1_IMG" required placeholder="Enlace a imagen o ruta local...">
+                        </div>
+                        <div class="form-group">
+                            <label for="SERVICIO_2_IMG">Imagen Servicio 2: Playones Logísticos</label>
+                            <input type="text" id="SERVICIO_2_IMG" name="SERVICIO_2_IMG" required placeholder="Enlace a imagen o ruta local...">
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="SERVICIO_3_IMG">Imagen Servicio 3: Construcciones Civiles</label>
+                            <input type="text" id="SERVICIO_3_IMG" name="SERVICIO_3_IMG" required placeholder="Enlace a imagen o ruta local...">
+                        </div>
+                        <div class="form-group span-2">
+                            <label for="SERVICIO_3_EXTRA">Servicio 3: Ítem Adicional (Viñeta en Web Clau)</label>
+                            <input type="text" id="SERVICIO_3_EXTRA" name="SERVICIO_3_EXTRA" required placeholder="Ej: Infraestructura rural (silos, caminos, contenciones)">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 6: PORTAFOLIO PROYECTOS -->
+                <div class="tab-content" id="tab-proyectos">
+                    <div class="section-header">
+                        <h2>Proyectos Destacados (Portafolio)</h2>
+                        <p>Complete los 6 proyectos insignia que aparecerán en la grilla interactiva.</p>
+                    </div>
+                    
+                    <!-- PROYECTO 1 -->
+                    <div class="project-block">
+                        <div class="project-block-header">Proyecto 1</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="PROYECTO_1_TITULO">Título / Nombre</label>
+                                <input type="text" id="PROYECTO_1_TITULO" name="PROYECTO_1_TITULO" required placeholder="Ej: Pavimentación Ruta Provincial N° 14">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_1_UBICACION">Ubicación</label>
+                                <input type="text" id="PROYECTO_1_UBICACION" name="PROYECTO_1_UBICACION" required placeholder="Ej: Misiones, Argentina">
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="PROYECTO_1_DESC">Descripción Técnica Breve</label>
+                                <input type="text" id="PROYECTO_1_DESC" name="PROYECTO_1_DESC" required placeholder="Ej: Pavimentación asfáltica, ensanche de banquinas en 45 km.">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_1_IMG">Imagen (URL o Ruta)</label>
+                                <input type="text" id="PROYECTO_1_IMG" name="PROYECTO_1_IMG" required placeholder="https://images.unsplash.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_1_ALT">Descripción Alt (SEO Imagen)</label>
+                                <input type="text" id="PROYECTO_1_ALT" name="PROYECTO_1_ALT" required placeholder="Ej: Obra de pavimentación Ruta 14">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROYECTO 2 -->
+                    <div class="project-block">
+                        <div class="project-block-header">Proyecto 2</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="PROYECTO_2_TITULO">Título / Nombre</label>
+                                <input type="text" id="PROYECTO_2_TITULO" name="PROYECTO_2_TITULO" required placeholder="Ej: Playón de Distribución - Logística Norte">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_2_UBICACION">Ubicación</label>
+                                <input type="text" id="PROYECTO_2_UBICACION" name="PROYECTO_2_UBICACION" required placeholder="Ej: Campana, Buenos Aires">
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="PROYECTO_2_DESC">Descripción Técnica Breve</label>
+                                <input type="text" id="PROYECTO_2_DESC" name="PROYECTO_2_DESC" required placeholder="Ej: Ejecución de 25.000 m² de pavimento rígido H30.">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_2_IMG">Imagen (URL o Ruta)</label>
+                                <input type="text" id="PROYECTO_2_IMG" name="PROYECTO_2_IMG" required placeholder="https://images.unsplash.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_2_ALT">Descripción Alt (SEO Imagen)</label>
+                                <input type="text" id="PROYECTO_2_ALT" name="PROYECTO_2_ALT" required placeholder="Ej: Playón logístico pavimentado">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROYECTO 3 -->
+                    <div class="project-block">
+                        <div class="project-block-header">Proyecto 3</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="PROYECTO_3_TITULO">Título / Nombre</label>
+                                <input type="text" id="PROYECTO_3_TITULO" name="PROYECTO_3_TITULO" required placeholder="Ej: Accesos para Macizo Forestal">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_3_UBICACION">Ubicación</label>
+                                <input type="text" id="PROYECTO_3_UBICACION" name="PROYECTO_3_UBICACION" required placeholder="Ej: Ituzaingó, Corrientes">
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="PROYECTO_3_DESC">Descripción Técnica Breve</label>
+                                <input type="text" id="PROYECTO_3_DESC" name="PROYECTO_3_DESC" required placeholder="Ej: Estabilización de suelos y consolidación de caminos de ripio.">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_3_IMG">Imagen (URL o Ruta)</label>
+                                <input type="text" id="PROYECTO_3_IMG" name="PROYECTO_3_IMG" required placeholder="https://images.unsplash.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_3_ALT">Descripción Alt (SEO Imagen)</label>
+                                <input type="text" id="PROYECTO_3_ALT" name="PROYECTO_3_ALT" required placeholder="Ej: Caminos forestales industriales">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROYECTO 4 -->
+                    <div class="project-block">
+                        <div class="project-block-header">Proyecto 4</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="PROYECTO_4_TITULO">Título / Nombre</label>
+                                <input type="text" id="PROYECTO_4_TITULO" name="PROYECTO_4_TITULO" required placeholder="Ej: Nave Industrial y Oficinas Administrativas">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_4_UBICACION">Ubicación</label>
+                                <input type="text" id="PROYECTO_4_UBICACION" name="PROYECTO_4_UBICACION" required placeholder="Ej: Rosario, Santa Fe">
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="PROYECTO_4_DESC">Descripción Técnica Breve</label>
+                                <input type="text" id="PROYECTO_4_DESC" name="PROYECTO_4_DESC" required placeholder="Ej: Estructura metálica de 3.200 m² con oficinas de dos plantas.">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_4_IMG">Imagen (URL o Ruta)</label>
+                                <input type="text" id="PROYECTO_4_IMG" name="PROYECTO_4_IMG" required placeholder="https://images.unsplash.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_4_ALT">Descripción Alt (SEO Imagen)</label>
+                                <input type="text" id="PROYECTO_4_ALT" name="PROYECTO_4_ALT" required placeholder="Ej: Construcción de nave industrial">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROYECTO 5 -->
+                    <div class="project-block">
+                        <div class="project-block-header">Proyecto 5</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="PROYECTO_5_TITULO">Título / Nombre</label>
+                                <input type="text" id="PROYECTO_5_TITULO" name="PROYECTO_5_TITULO" required placeholder="Ej: Complejo de Viviendas Unifamiliares">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_5_UBICACION">Ubicación</label>
+                                <input type="text" id="PROYECTO_5_UBICACION" name="PROYECTO_5_UBICACION" required placeholder="Ej: Nordelta, Buenos Aires">
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="PROYECTO_5_DESC">Descripción Técnica Breve</label>
+                                <input type="text" id="PROYECTO_5_DESC" name="PROYECTO_5_DESC" required placeholder="Ej: Estructuras de hormigón visto y desarrollo hidráulico interno.">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_5_IMG">Imagen (URL o Ruta)</label>
+                                <input type="text" id="PROYECTO_5_IMG" name="PROYECTO_5_IMG" required placeholder="https://images.unsplash.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_5_ALT">Descripción Alt (SEO Imagen)</label>
+                                <input type="text" id="PROYECTO_5_ALT" name="PROYECTO_5_ALT" required placeholder="Ej: Hormigón visto residencial">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- PROYECTO 6 -->
+                    <div class="project-block">
+                        <div class="project-block-header">Proyecto 6</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="PROYECTO_6_TITULO">Título / Nombre</label>
+                                <input type="text" id="PROYECTO_6_TITULO" name="PROYECTO_6_TITULO" required placeholder="Ej: Movimiento de Suelo e Infraestructura Vial">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_6_UBICACION">Ubicación</label>
+                                <input type="text" id="PROYECTO_6_UBICACION" name="PROYECTO_6_UBICACION" required placeholder="Ej: Neuquén (Vaca Muerta)">
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="PROYECTO_6_DESC">Descripción Técnica Breve</label>
+                                <input type="text" id="PROYECTO_6_DESC" name="PROYECTO_6_DESC" required placeholder="Ej: Apertura de trazas y nivelación para locaciones mineras.">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_6_IMG">Imagen (URL o Ruta)</label>
+                                <input type="text" id="PROYECTO_6_IMG" name="PROYECTO_6_IMG" required placeholder="https://images.unsplash.com/...">
+                            </div>
+                            <div class="form-group">
+                                <label for="PROYECTO_6_ALT">Descripción Alt (SEO Imagen)</label>
+                                <input type="text" id="PROYECTO_6_ALT" name="PROYECTO_6_ALT" required placeholder="Ej: Movimiento de suelo en Vaca Muerta">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- TAB 7: FLOTA DE EQUIPOS -->
+                <div class="tab-content" id="tab-equipos">
+                    <div class="section-header">
+                        <h2>Flota de Maquinarias y Equipos Especializados</h2>
+                        <p>Configure los nombres e imágenes de los equipos pesados destacados.</p>
+                    </div>
+                    
+                    <div class="project-block">
+                        <div class="project-block-header">Equipo Pesado 1 (Motoniveladoras)</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="EQUIPO_1_NOMBRE">Nombre del Equipo</label>
+                                <input type="text" id="EQUIPO_1_NOMBRE" name="EQUIPO_1_NOMBRE" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="EQUIPO_1_IMG">Imagen del Equipo</label>
+                                <input type="text" id="EQUIPO_1_IMG" name="EQUIPO_1_IMG" required>
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="EQUIPO_1_DESC">Descripción / Capacidad</label>
+                                <input type="text" id="EQUIPO_1_DESC" name="EQUIPO_1_DESC" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-block">
+                        <div class="project-block-header">Equipo Pesado 2 (Excavadoras)</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="EQUIPO_2_NOMBRE">Nombre del Equipo</label>
+                                <input type="text" id="EQUIPO_2_NOMBRE" name="EQUIPO_2_NOMBRE" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="EQUIPO_2_IMG">Imagen del Equipo</label>
+                                <input type="text" id="EQUIPO_2_IMG" name="EQUIPO_2_IMG" required>
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="EQUIPO_2_DESC">Descripción / Capacidad</label>
+                                <input type="text" id="EQUIPO_2_DESC" name="EQUIPO_2_DESC" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-block">
+                        <div class="project-block-header">Equipo Pesado 3 (Rodillos)</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="EQUIPO_3_NOMBRE">Nombre del Equipo</label>
+                                <input type="text" id="EQUIPO_3_NOMBRE" name="EQUIPO_3_NOMBRE" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="EQUIPO_3_IMG">Imagen del Equipo</label>
+                                <input type="text" id="EQUIPO_3_IMG" name="EQUIPO_3_IMG" required>
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="EQUIPO_3_DESC">Descripción / Capacidad</label>
+                                <input type="text" id="EQUIPO_3_DESC" name="EQUIPO_3_DESC" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-block">
+                        <div class="project-block-header">Equipo Pesado 4 (Camiones volcadores)</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="EQUIPO_4_NOMBRE">Nombre del Equipo</label>
+                                <input type="text" id="EQUIPO_4_NOMBRE" name="EQUIPO_4_NOMBRE" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="EQUIPO_4_IMG">Imagen del Equipo</label>
+                                <input type="text" id="EQUIPO_4_IMG" name="EQUIPO_4_IMG" required>
+                            </div>
+                            <div class="form-group span-2">
+                                <label for="EQUIPO_4_DESC">Descripción / Capacidad</label>
+                                <input type="text" id="EQUIPO_4_DESC" name="EQUIPO_4_DESC" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="project-block">
+                        <div class="project-block-header">Equipo Pesado Adicional (Especial Clau / Agy extra)</div>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="EQUIPO_EXTRA_NOMBRE">Nombre del Equipo Adicional</label>
+                                <input type="text" id="EQUIPO_EXTRA_NOMBRE" name="EQUIPO_EXTRA_NOMBRE" required placeholder="Ej: Bulldozer D8">
+                            </div>
+                            <div class="form-group">
+                                <label for="EQUIPO_EXTRA_IMG">Imagen del Equipo Adicional</label>
+                                <input type="text" id="EQUIPO_EXTRA_IMG" name="EQUIPO_EXTRA_IMG" required placeholder="Enlace o ruta de imagen...">
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ACTIONS PANEL -->
+                <div class="actions-panel">
+                    <button type="button" class="btn btn-danger" onclick="restablecerDefaults()">Restablecer Default</button>
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="button" class="btn btn-secondary" onclick="copiarJSON()">Copiar JSON</button>
+                        <button type="submit" class="btn btn-primary">Exportar JSON (Descargar)</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- CONSOLE / RUNNING PANEL -->
+            <div class="console-panel">
+                <div class="console-header">
+                    <span>Terminal - Pasos a seguir una vez descargado el archivo JSON:</span>
+                    <span style="color: #66d9ef;">BASH</span>
+                </div>
+                <div class="console-code">
+                    # 1. Guardar el archivo descargado como "configuracion_web.json" en esta carpeta raíz.<br>
+                    # 2. Ejecutar el script compilador desde tu terminal:<br>
+                    python3 aplicar_configuracion.py
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Script de control interactivo -->
+    <script>
+        // Datos por defecto (los placeholders originales para agilizar el llenado)
+        const defaults = {
+            "EMPRESA_NOMBRE": "CONSTRUCTORA PATAGONIA S.A.",
+            "EMPRESA_DESCRIPCION": "Constructora especializada en obras viales de alta complejidad, playones logísticos e infraestructura civil para el sector público y privado en Argentina.",
+            "EMPRESA_ANOS": "15",
+            "EMPRESA_SLOGAN_FOOTER": "Solidez, seguridad y compromiso en el desarrollo de la infraestructura de transporte, logística e industrial argentina.",
+            "EMPRESA_LINK_LINKEDIN": "https://linkedin.com",
+            "EMPRESA_LINK_INSTAGRAM": "https://instagram.com",
+            "EMPRESA_LINK_FACEBOOK": "https://facebook.com",
+            "EMPRESA_TELEFONO": "+54 9 11 1234-5678",
+            "EMPRESA_EMAIL": "contacto@empresa.com.ar",
+            "EMPRESA_DIRECCION": "Av. Corrientes 1234, Piso 5 - CABA, Argentina",
+            "EMPRESA_DIRECCION_CORTA": "Av. Corrientes 1234, CABA",
+            "EMPRESA_HORARIO": "Lunes a Viernes, 8:00 a 17:00 hs",
+            "EMPRESA_MAPA_URL": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3284.0168878894474!2d-58.38415052445898!3d-34.60373887295147!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4aa9c0d91a604e3%3A0xf536c5d73af05e83!2sObelisco!5e0!3m2!1ses-419!2sar!4v1700000000000!5m2!1ses-419!2sar",
+            "EMPRESA_MAPA_TITLE": "Ubicación de Oficinas Administrativas - Obelisco CABA",
+            "EMPRESA_FUNDACION_ANO": "2011",
+            "EMPRESA_FUNDACION_LUGAR": "Posadas, Misiones",
+            "EMPRESA_RESEÑA_1": "Somos una empresa constructora argentina comprometida con la ejecución de proyectos de infraestructura vial, logística y civil de envergadura, que impulsan el crecimiento productivo del país de manera sustentable.",
+            "EMPRESA_RESEÑA_2": "Fundada con el propósito de brindar soluciones sólidas y eficientes, nos destacamos por la excelencia técnica y operativa en cada una de nuestras obras. Contamos con un equipo de ingenieros altamente calificados y equipamiento tecnológico de vanguardia.",
+            "EMPRESA_RESEÑA_3": "Nos especializamos en la pavimentación de rutas nacionales y provinciales, movimientos de suelo a gran escala, y el desarrollo de accesos y caminos clave para la industria forestal y productiva regional, garantizando altos estándares de seguridad y plazos cumplidos.",
+            "EMPRESA_OBRAS": "120",
+            "EMPRESA_PROVINCIAS": "8",
+            "EMPRESA_EQUIPOS": "50",
+            "HERO_BG_IMAGE": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=1920",
+            "SERVICIO_1_IMG": "https://images.unsplash.com/photo-1515162305285-0293e4767cc2?auto=format&fit=crop&q=80&w=800",
+            "SERVICIO_2_IMG": "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=800",
+            "SERVICIO_3_IMG": "https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&q=80&w=800",
+            "SERVICIO_3_EXTRA": "Infraestructura rural (caminos internos, silos y galpones industriales)",
+            
+            // Proyecto 1
+            "PROYECTO_1_TITULO": "Pavimentación Ruta Provincial N° 14",
+            "PROYECTO_1_UBICACION": "Misiones, Argentina",
+            "PROYECTO_1_DESC": "Pavimentación asfáltica, ensanche de banquinas y colocación de defensas metálicas en un tramo de 45 km.",
+            "PROYECTO_1_IMG": "https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&q=80&w=800",
+            "PROYECTO_1_ALT": "Obra de pavimentación Ruta 14",
+            
+            // Proyecto 2
+            "PROYECTO_2_TITULO": "Playón de Distribución - Logística Norte",
+            "PROYECTO_2_UBICACION": "Campana, Buenos Aires",
+            "PROYECTO_2_DESC": "Ejecución de 25.000 m² de pavimento rígido H30 apto para bitrenes y grúas de gran tonelaje.",
+            "PROYECTO_2_IMG": "https://images.unsplash.com/photo-1579847259021-efde576cb0db?auto=format&fit=crop&q=80&w=800",
+            "PROYECTO_2_ALT": "Playón de hormigón para camiones pesados",
+            
+            // Proyecto 3
+            "PROYECTO_3_TITULO": "Accesos para Macizo Forestal",
+            "PROYECTO_3_UBICACION": "Ituzaingó, Corrientes",
+            "PROYECTO_3_DESC": "Estabilización de suelos arcillosos y consolidación de caminos de ripio para tránsito pesado forestal permanente.",
+            "PROYECTO_3_IMG": "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&q=80&w=800",
+            "PROYECTO_3_ALT": "Compactación de caminos forestales",
+            
+            // Proyecto 4
+            "PROYECTO_4_TITULO": "Nave Industrial y Oficinas Administrativas",
+            "PROYECTO_4_UBICACION": "Rosario, Santa Fe",
+            "PROYECTO_4_DESC": "Construcción de galpón de estructura metálica de 3.200 m² con oficinas corporativas de dos plantas llave en mano.",
+            "PROYECTO_4_IMG": "https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&q=80&w=800",
+            "PROYECTO_4_ALT": "Nave industrial estructural de acero",
+            
+            // Proyecto 5
+            "PROYECTO_5_TITULO": "Complejo de Viviendas Unifamiliares",
+            "PROYECTO_5_UBICACION": "Nordelta, Buenos Aires",
+            "PROYECTO_5_DESC": "Estructuras de hormigón visto y desarrollo de infraestructura pluvial y vial interna de un barrio cerrado.",
+            "PROYECTO_5_IMG": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&q=80&w=800",
+            "PROYECTO_5_ALT": "Viviendas en hormigón visto",
+            
+            // Proyecto 6
+            "PROYECTO_6_TITULO": "Movimiento de Suelo e Infraestructura Vial",
+            "PROYECTO_6_UBICACION": "Neuquén (Vaca Muerta)",
+            "PROYECTO_6_DESC": "Apertura de trazas, nivelación de terreno y consolidación de accesos para locaciones y pozos de extracción.",
+            "PROYECTO_6_IMG": "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&q=80&w=800",
+            "PROYECTO_6_ALT": "Maquinaria pesada nivelando terreno",
+            
+            // Equipamiento
+            "EQUIPO_1_NOMBRE": "Motoniveladoras CAT 140M",
+            "EQUIPO_1_DESC": "Motoniveladoras de alta potencia para perfilado y nivelación de subrasante y bases viales.",
+            "EQUIPO_1_IMG": "https://images.unsplash.com/photo-1579684389782-64d84b5e905d?auto=format&fit=crop&q=80&w=600",
+            
+            "EQUIPO_2_NOMBRE": "Excavadoras sobre Orugas CAT 320",
+            "EQUIPO_2_DESC": "Equipos de excavación pesada, movimiento de suelo a gran escala y desmonte.",
+            "EQUIPO_2_IMG": "https://images.unsplash.com/photo-1579684389632-ca0dbbe088eb?auto=format&fit=crop&q=80&w=600",
+            
+            "EQUIPO_3_NOMBRE": "Rodillos Compactadores Dynapac",
+            "EQUIPO_3_DESC": "Rodillos autopropulsados vibratorios para máxima compactación de suelo y asfalto.",
+            "EQUIPO_3_IMG": "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&q=80&w=600",
+            
+            "EQUIPO_4_NOMBRE": "Flota de Camiones y Bateas Volvo",
+            "EQUIPO_4_DESC": "Flota propia de camiones volcadores y bateas para transporte continuo de áridos.",
+            "EQUIPO_4_IMG": "https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&q=80&w=600",
+            
+            "EQUIPO_EXTRA_NOMBRE": "Topadora Caterpillar D8T",
+            "EQUIPO_EXTRA_IMG": "https://placehold.co/400x280/1a1a1a/f5a623?text=Topadora+CAT+D8T"
+        };
+
+        // Manejo de Navegación de Tabs
+        const navItems = document.querySelectorAll('.nav-item');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(i => i.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+
+                item.classList.add('active');
+                const targetTab = item.getAttribute('data-tab');
+                document.getElementById(targetTab).classList.add('active');
+            });
+        });
+
+        // Rellenar campos del formulario con defaults al iniciar
+        function rellenarFormulario(data) {
+            for (const key in data) {
+                const input = document.getElementById(key);
+                if (input) {
+                    input.value = data[key];
+                }
+            }
+        }
+
+        function restablecerDefaults() {
+            if (confirm("¿Seguro que querés restablecer todos los campos a sus valores de demostración por defecto?")) {
+                rellenarFormulario(defaults);
+                mostrarFeedback("Campos restablecidos a los valores por defecto.");
+            }
+        }
+
+        // Mostrar notificación superior
+        function mostrarFeedback(texto) {
+            const feedback = document.getElementById('feedbackMsg');
+            const feedbackText = document.getElementById('feedbackText');
+            feedbackText.textContent = texto;
+            feedback.style.display = 'inline-flex';
+            setTimeout(() => {
+                feedback.style.display = 'none';
+            }, 4000);
+        }
+
+        // Obtener el JSON actual desde el formulario
+        function obtenerJSON() {
+            const formData = new FormData(document.getElementById('configForm'));
+            const data = {};
+            formData.forEach((value, key) => {
+                data[key] = value;
+            });
+            return JSON.stringify(data, null, 4);
+        }
+
+        // Copiar JSON al portapapeles
+        function copiarJSON() {
+            const jsonText = obtenerJSON();
+            navigator.clipboard.writeText(jsonText)
+                .then(() => {
+                    mostrarFeedback("JSON copiado al portapapeles. Creá un archivo llamado 'configuracion_web.json' y pegalo.");
+                })
+                .catch(err => {
+                    alert("Error al copiar. Podés descargar el archivo en su lugar.");
+                });
+        }
+
+        // Manejo del Submit (Descarga del JSON)
+        document.getElementById('configForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const jsonText = obtenerJSON();
+            
+            // Crear elemento temporal para disparar la descarga en el navegador
+            const blob = new Blob([jsonText], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'configuracion_web.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+
+            mostrarFeedback("Archivo 'configuracion_web.json' descargado. Guardalo en esta carpeta y ejecutá el script en la terminal.");
+        });
+
+        // Inicializar
+        rellenarFormulario(defaults);
+    </script>
+</body>
+</html>
