@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resumen de Proyectos - JL Constructora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 42px;
+        }
+        .subtitle {
+            color: rgba(255,255,255,0.9);
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .project-card {
+            background: white;
+            border-radius: 16px;
+            padding: 0;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .project-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+        .project-header {
+            padding: 40px 30px;
+            text-align: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .moderno-header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .corporativo-header { background: linear-gradient(135deg, #1e5a96 0%, #2c3e50 100%); }
+        .dinamico-header { background: linear-gradient(135deg, #ff6b35 0%, #004e89 100%); }
+        .project-content {
+            padding: 30px;
+        }
+        .project-name {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .project-tagline {
+            font-size: 14px;
+            color: #999;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        .project-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        .project-features li {
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+            color: #666;
+        }
+        .project-features li:last-child {
+            border-bottom: none;
+        }
+        .project-features strong {
+            color: #333;
+            display: block;
+            margin-bottom: 3px;
+        }
+        .stats {
+            background: #f5f7fa;
+            padding: 20px;
+            border-radius: 12px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .stat {
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #667eea;
+        }
+        .stat-label {
+            font-size: 12px;
+            color: #999;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background: #667eea;
+            color: white;
+            text-align: center;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #764ba2;
+        }
+        .corporativo-header + .project-content .btn {
+            background: #1e5a96;
+        }
+        .corporativo-header + .project-content .btn:hover {
+            background: #2c3e50;
+        }
+        .dinamico-header + .project-content .btn {
+            background: #ff6b35;
+        }
+        .dinamico-header + .project-content .btn:hover {
+            background: #e55a2b;
+        }
+        .comparison-section {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+        .comparison-section h2 {
+            margin-bottom: 30px;
+            color: #333;
+            text-align: center;
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        .comparison-table th {
+            background: #f5f7fa;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            color: #333;
+            border: 1px solid #eee;
+        }
+        .comparison-table td {
+            padding: 15px;
+            border: 1px solid #eee;
+            color: #666;
+        }
+        .comparison-table tr:hover {
+            background: #fafbfc;
+        }
+        .check {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .info-box {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            border-left: 4px solid #667eea;
+            padding: 25px;
+            border-radius: 12px;
+            color: #333;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-top: 40px;
+        }
+        .info-box strong {
+            color: #667eea;
+        }
+        .footer {
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            padding: 30px;
+            font-size: 13px;
+        }
+        @media (max-width: 1024px) {
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏗️ JL Constructora</h1>
+    <p class="subtitle">3 Propuestas de Diseño Web Completamente Distintas</p>
+
+    <div class="projects-grid">
+        <!-- MODERNO -->
+        <div class="project-card">
+            <div class="project-header moderno-header">Minimalista & Limpio</div>
+            <div class="project-content">
+                <div class="project-name">Diseño Moderno</div>
+                <div class="project-tagline">Contemporáneo y eficiente</div>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">24KB</div>
+                        <div class="stat-label">Tamaño</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">⚡</div>
+                        <div class="stat-label">Muy Rápido</div>
+                    </div>
+                </div>
+
+                <ul class="project-features">
+                    <li><strong>Colores:</strong> Neutro + Cyan</li>
+                    <li><strong>Tipografía:</strong> Poppins</li>
+                    <li><strong>Estilo:</strong> Limpio y ordenado</li>
+                    <li><strong>Ideal para:</strong> Modernidad</li>
+                    <li><strong>Menú:</strong> Hamburguesa responsive</li>
+                </ul>
+                <a href="moderno/index.html" class="btn">Ver Diseño →</a>
+            </div>
+        </div>
+
+        <!-- CORPORATIVO -->
+        <div class="project-card">
+            <div class="project-header corporativo-header">Profesional & Serio</div>
+            <div class="project-content">
+                <div class="project-name">Diseño Corporativo</div>
+                <div class="project-tagline">Ejecutivo y formal</div>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">28KB</div>
+                        <div class="stat-label">Tamaño</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">⚡</div>
+                        <div class="stat-label">Muy Rápido</div>
+                    </div>
+                </div>
+
+                <ul class="project-features">
+                    <li><strong>Colores:</strong> Azul + Gris</li>
+                    <li><strong>Tipografía:</strong> Lato + Roboto</li>
+                    <li><strong>Estilo:</strong> Formal estructurado</li>
+                    <li><strong>Ideal para:</strong> B2B tradicional</li>
+                    <li><strong>Top bar:</strong> Información directa</li>
+                </ul>
+                <a href="corporativo/index.html" class="btn">Ver Diseño →</a>
+            </div>
+        </div>
+
+        <!-- DINÁMICO -->
+        <div class="project-card">
+            <div class="project-header dinamico-header">Impactante & Visual</div>
+            <div class="project-content">
+                <div class="project-name">Diseño Dinámico</div>
+                <div class="project-tagline">Energético e inmersivo</div>
+                
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-value">28KB</div>
+                        <div class="stat-label">Tamaño</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">⚡</div>
+                        <div class="stat-label">Rápido</div>
+                    </div>
+                </div>
+
+                <ul class="project-features">
+                    <li><strong>Colores:</strong> Naranja + Azul</li>
+                    <li><strong>Tipografía:</strong> Bebas + Work Sans</li>
+                    <li><strong>Estilo:</strong> Visual impactante</li>
+                    <li><strong>Ideal para:</strong> Diferenciación</li>
+                    <li><strong>Galería:</strong> 6 proyectos interactivos</li>
+                </ul>
+                <a href="dinamico/index.html" class="btn">Ver Diseño →</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="comparison-section">
+        <h2>📋 Comparativa Técnica</h2>
+        <table class="comparison-table">
+            <tr>
+                <th>Característica</th>
+                <th>Moderno</th>
+                <th>Corporativo</th>
+                <th>Dinámico</th>
+            </tr>
+            <tr>
+                <td><strong>Responsive</strong></td>
+                <td><span class="check">✓</span></td>
+                <td><span class="check">✓</span></td>
+                <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+                <td><strong>Animaciones</strong></td>
+                <td>Sutiles</td>
+                <td>Mínimas</td>
+                <td>Fluidas</td>
+            </tr>
+            <tr>
+                <td><strong>Secciones</strong></td>
+                <td>6</td>
+                <td>6</td>
+                <td>6</td>
+            </tr>
+            <tr>
+                <td><strong>Proyectos en galería</strong></td>
+                <td>4 items</td>
+                <td>4 items</td>
+                <td>6 items</td>
+            </tr>
+            <tr>
+                <td><strong>Framework CSS</strong></td>
+                <td>Puro</td>
+                <td>Puro</td>
+                <td>Puro</td>
+            </tr>
+            <tr>
+                <td><strong>Dependencias</strong></td>
+                <td>Google Fonts</td>
+                <td>Google Fonts</td>
+                <td>Google Fonts</td>
+            </tr>
+            <tr>
+                <td><strong>Formulario contacto</strong></td>
+                <td><span class="check">✓</span></td>
+                <td><span class="check">✓</span></td>
+                <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+                <td><strong>SEO ready</strong></td>
+                <td><span class="check">✓</span></td>
+                <td><span class="check">✓</span></td>
+                <td><span class="check">✓</span></td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="info-box">
+        ✨ <strong>Todos los diseños incluyen:</strong><br>
+        • Los 3 mismos servicios (Obras Viales, Playones Logísticos, Construcciones Civiles)<br>
+        • Información de empresa idéntica<br>
+        • 4-6 proyectos destacados con imágenes<br>
+        • Formulario de contacto funcional<br>
+        • 100% responsive (mobile, tablet, desktop)<br>
+        • Listos para publicar en Hostinger inmediatamente
+    </div>
+
+    <div class="footer">
+        <p>Cada proyecto está completo en su propia carpeta. Solo descarga, personaliza y publica. 🚀</p>
+    </div>
+</div>
+
+</body>
+</html>

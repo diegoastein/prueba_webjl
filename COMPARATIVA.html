@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comparativa de Diseños - JL Constructora</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #1a1a2e;
+            margin-bottom: 50px;
+            font-size: 42px;
+        }
+        .comparison {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .design-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        .design-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        .design-preview {
+            height: 300px;
+            background-size: cover;
+            background-position: center;
+        }
+        .moderno-preview {
+            background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .corporativo-preview {
+            background: linear-gradient(135deg, #1a2332 0%, #2c3e50 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .dinamico-preview {
+            background: linear-gradient(135deg, #ff6b35 0%, #004e89 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .design-info {
+            padding: 30px;
+        }
+        .design-name {
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #1a1a2e;
+        }
+        .design-subtitle {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .design-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        .design-features li {
+            padding: 8px 0;
+            color: #555;
+            border-bottom: 1px solid #f0f0f0;
+            font-size: 13px;
+        }
+        .design-features li:last-child {
+            border-bottom: none;
+        }
+        .design-features strong {
+            color: #333;
+        }
+        .design-link {
+            display: inline-block;
+            width: 100%;
+            padding: 12px;
+            background: #007bff;
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.3s;
+        }
+        .design-link:hover {
+            background: #0056b3;
+        }
+        .design-card:nth-child(2) .design-link {
+            background: #1e5a96;
+        }
+        .design-card:nth-child(2) .design-link:hover {
+            background: #154373;
+        }
+        .design-card:nth-child(3) .design-link {
+            background: #ff6b35;
+        }
+        .design-card:nth-child(3) .design-link:hover {
+            background: #e55a2a;
+        }
+        .features-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+        }
+        .table-header {
+            background: #1a1a2e;
+            color: white;
+            padding: 20px;
+        }
+        .table-header h3 {
+            margin: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 14px;
+        }
+        th {
+            background: #f5f7fa;
+            font-weight: 700;
+            color: #333;
+        }
+        tr:hover {
+            background: #fafbfc;
+        }
+        .check {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+        .info-box strong {
+            color: #1976d2;
+        }
+        @media (max-width: 1024px) {
+            .comparison {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🏗️ Tres Propuestas de Diseño Web para JL Constructora</h1>
+    
+    <div class="info-box">
+        <strong>📌 Información importante:</strong> Los tres diseños contienen exactamente los mismos servicios y contenido (Obras Viales, Playones Logísticos, Construcciones Civiles). La diferencia está únicamente en la estética visual, colores, tipografía y experiencia de usuario.
+    </div>
+
+    <div class="comparison">
+        <!-- MODERNO -->
+        <div class="design-card">
+            <div class="design-preview moderno-preview">Minimalista & Limpio</div>
+            <div class="design-info">
+                <div class="design-name">Diseño Moderno</div>
+                <div class="design-subtitle">Minimalista y contemporáneo</div>
+                <ul class="design-features">
+                    <li><strong>Estilo:</strong> Limpio y ordenado</li>
+                    <li><strong>Colores:</strong> Neutros + Cyan</li>
+                    <li><strong>Tipografía:</strong> Poppins</li>
+                    <li><strong>Vibe:</strong> Eficiencia y modernidad</li>
+                    <li><strong>Target:</strong> Empresas tech y startups</li>
+                </ul>
+                <a href="moderno/index.html" class="design-link">Ver Diseño</a>
+            </div>
+        </div>
+
+        <!-- CORPORATIVO -->
+        <div class="design-card">
+            <div class="design-preview corporativo-preview">Profesional & Serio</div>
+            <div class="design-info">
+                <div class="design-name">Diseño Corporativo</div>
+                <div class="design-subtitle">Profesional y ejecutivo</div>
+                <ul class="design-features">
+                    <li><strong>Estilo:</strong> Serio y formal</li>
+                    <li><strong>Colores:</strong> Azul + Grises</li>
+                    <li><strong>Tipografía:</strong> Lato + Roboto</li>
+                    <li><strong>Vibe:</strong> Autoridad y confianza</li>
+                    <li><strong>Target:</strong> Clientes B2B tradicionales</li>
+                </ul>
+                <a href="corporativo/index.html" class="design-link">Ver Diseño</a>
+            </div>
+        </div>
+
+        <!-- DINÁMICO -->
+        <div class="design-card">
+            <div class="design-preview dinamico-preview">Impactante & Visual</div>
+            <div class="design-info">
+                <div class="design-name">Diseño Dinámico</div>
+                <div class="design-subtitle">Impactante y energético</div>
+                <ul class="design-features">
+                    <li><strong>Estilo:</strong> Visual y atrevido</li>
+                    <li><strong>Colores:</strong> Naranja + Azul oscuro</li>
+                    <li><strong>Tipografía:</strong> Bebas + Work Sans</li>
+                    <li><strong>Vibe:</strong> Energía y movimiento</li>
+                    <li><strong>Target:</strong> Empresas innovadoras</li>
+                </ul>
+                <a href="dinamico/index.html" class="design-link">Ver Diseño</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="features-table">
+        <div class="table-header">
+            <h3>Comparativa Detallada</h3>
+        </div>
+        <table>
+            <tr>
+                <th style="width: 25%;">Característica</th>
+                <th style="width: 25%;">Moderno</th>
+                <th style="width: 25%;">Corporativo</th>
+                <th style="width: 25%;">Dinámico</th>
+            </tr>
+            <tr>
+                <td><strong>Responsivo (Mobile)</strong></td>
+                <td><span class="check">✓</span></td>
+                <td><span class="check">✓</span></td>
+                <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+                <td><strong>Animaciones</strong></td>
+                <td>Sutiles</td>
+                <td>Mínimas</td>
+                <td>Fluidas</td>
+            </tr>
+            <tr>
+                <td><strong>Número de secciones</strong></td>
+                <td>6 (compacto)</td>
+                <td>6 (detallado)</td>
+                <td>6 (visual)</td>
+            </tr>
+            <tr>
+                <td><strong>Formulario de contacto</strong></td>
+                <td><span class="check">✓</span></td>
+                <td><span class="check">✓</span></td>
+                <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+                <td><strong>Galería de proyectos</strong></td>
+                <td>Grid 4 items</td>
+                <td>Grid 4 items</td>
+                <td>Grid 6 items</td>
+            </tr>
+            <tr>
+                <td><strong>Menú hamburguesa</strong></td>
+                <td>Sí (mobile)</td>
+                <td>No</td>
+                <td>No</td>
+            </tr>
+            <tr>
+                <td><strong>Video de fondo</strong></td>
+                <td>No</td>
+                <td>No</td>
+                <td>Imagen HD</td>
+            </tr>
+            <tr>
+                <td><strong>Tarjetas con hover</strong></td>
+                <td><span class="check">✓</span></td>
+                <td><span class="check">✓</span></td>
+                <td><span class="check">✓</span></td>
+            </tr>
+            <tr>
+                <td><strong>Facilidad de personalización</strong></td>
+                <td>Alta</td>
+                <td>Alta</td>
+                <td>Media</td>
+            </tr>
+            <tr>
+                <td><strong>Velocidad de carga</strong></td>
+                <td>Muy rápida</td>
+                <td>Muy rápida</td>
+                <td>Rápida</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="info-box">
+        <strong>💡 Recomendaciones:</strong><br>
+        • <strong>Moderno:</strong> Si tu cliente quiere algo limpio, actual y fácil de navegar<br>
+        • <strong>Corporativo:</strong> Si tu cliente es de sector público, banca, o B2B tradicional<br>
+        • <strong>Dinámico:</strong> Si tu cliente quiere impacto visual y diferenciarse de la competencia
+    </div>
+
+</div>
+
+</body>
+</html>

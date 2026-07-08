@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tres diseños web para JL Constructora - Infraestructura vial y logística.">
+    <title>Portafolio de Diseños - JL Constructora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 60px;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 18px;
+            opacity: 0.95;
+        }
+
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .template-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .template-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 60px rgba(0,0,0,0.3);
+        }
+
+        .template-preview {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .template-preview::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+            transition: background 0.3s;
+        }
+
+        .template-card:hover .template-preview::before {
+            background: rgba(0,0,0,0.1);
+        }
+
+        .template-info {
+            padding: 30px;
+        }
+
+        .template-name {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .template-desc {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .template-features {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+
+        .template-features li {
+            padding: 5px 0;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .template-features li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .template-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: opacity 0.3s;
+            width: 100%;
+            text-align: center;
+        }
+
+        .template-link:hover {
+            opacity: 0.9;
+        }
+
+        .originals {
+            margin-bottom: 60px;
+        }
+
+        .originals h2 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .originals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .original-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .original-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .original-link {
+            display: inline-block;
+            background: #f0f0f0;
+            color: #667eea;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.3s;
+        }
+
+        .original-link:hover {
+            background: #e0e0e0;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 32px;
+            }
+
+            .templates-grid,
+            .originals-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>JL Constructora</h1>
+            <p>Tres propuestas de diseño web para tu empresa</p>
+        </div>
+
+        <div class="templates-grid">
+            <!-- PROYECTO 1: MODERNO -->
+            <div class="template-card">
+                <div class="template-preview" style="background: linear-gradient(135deg, #f5f5f5 0%, white 100%), url('https://images.unsplash.com/photo-1590069261209-f8e9b8642343?auto=format&fit=crop&q=80&w=600');">
+                    <div style="position: absolute; bottom: 15px; left: 15px; background: rgba(0, 212, 255, 0.9); color: white; padding: 8px 12px; border-radius: 4px; font-size: 12px; font-weight: 700;">MINIMALISTA</div>
+                </div>
+                <div class="template-info">
+                    <div class="template-name">Diseño Moderno</div>
+                    <p class="template-desc">Limpio, minimalista y contemporáneo. Ideal para transmitir modernidad y eficiencia.</p>
+                    <ul class="template-features">
+                        <li>Colores neutrales y acentos</li>
+                        <li>Tipografía limpia</li>
+                        <li>Interfaz intuitiva</li>
+                        <li>Enfoque en contenido</li>
+                    </ul>
+                    <a href="moderno/" class="template-link">Ver Diseño →</a>
+                </div>
+            </div>
+
+            <!-- PROYECTO 2: CORPORATIVO -->
+            <div class="template-card">
+                <div class="template-preview" style="background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%), url('https://images.unsplash.com/photo-1504681869696-d977211588b3?auto=format&fit=crop&q=80&w=600');">
+                    <div style="position: absolute; bottom: 15px; left: 15px; background: rgba(30, 90, 150, 0.9); color: white; padding: 8px 12px; border-radius: 4px; font-size: 12px; font-weight: 700;">CORPORATIVO</div>
+                </div>
+                <div class="template-info">
+                    <div class="template-name">Diseño Corporativo</div>
+                    <p class="template-desc">Serio y profesional. Perfecto para presentar tu empresa con autoridad y confianza.</p>
+                    <ul class="template-features">
+                        <li>Estilo ejecutivo</li>
+                        <li>Tipografía profesional</li>
+                        <li>Información estructurada</li>
+                        <li>Enfoque B2B</li>
+                    </ul>
+                    <a href="corporativo/" class="template-link">Ver Diseño →</a>
+                </div>
+            </div>
+
+            <!-- PROYECTO 3: DINÁMICO -->
+            <div class="template-card">
+                <div class="template-preview" style="background: linear-gradient(135deg, #ff6b35 0%, #004e89 100%), url('https://images.unsplash.com/photo-1579847259021-efde576cb0db?auto=format&fit=crop&q=80&w=600');">
+                    <div style="position: absolute; bottom: 15px; left: 15px; background: rgba(255, 107, 53, 0.9); color: white; padding: 8px 12px; border-radius: 4px; font-size: 12px; font-weight: 700;">DINÁMICO</div>
+                </div>
+                <div class="template-info">
+                    <div class="template-name">Diseño Dinámico</div>
+                    <p class="template-desc">Impactante y visual. Transmite energía y destaca tu experiencia con potencia.</p>
+                    <ul class="template-features">
+                        <li>Colores vibrantes</li>
+                        <li>Imágenes de impacto</li>
+                        <li>Animaciones fluidas</li>
+                        <li>Experiencia inmersiva</li>
+                    </ul>
+                    <a href="dinamico/" class="template-link">Ver Diseño →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="originals">
+            <h2>Plantillas Originales</h2>
+            <div class="originals-grid">
+                <div class="original-card">
+                    <div class="original-name">Plantilla AGY</div>
+                    <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Diseño original de referencia</p>
+                    <a href="agy/" class="original-link">Acceder →</a>
+                </div>
+                <div class="original-card">
+                    <div class="original-name">Plantilla CLAU</div>
+                    <p style="color: #666; font-size: 13px; margin-bottom: 15px;">Variante de diseño original</p>
+                    <a href="clau/" class="original-link">Acceder →</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Instrucciones:</strong> Cada carpeta es independiente. Descarga la que prefieras o usa Hostinger para alojar tu favorita. Todos los archivos están listos para publicar.</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Todos los proyectos incluyen: index.html, styles.css, script.js - Completamente funcionales y responsive</p>
+        </div>
+    </div>
+
+</body>
+</html>
